@@ -1,0 +1,78 @@
+{
+  "repo": "awesome-context-engineering",
+  "title": "Awesome Context Engineering",
+  "tagline_en": "Compress it, index it, persist it, plan with it: tools and methods for managing what an AI agent knows at inference time.",
+  "tagline_zh": "压缩、索引、持久化、用上下文做计划：管理 AI Agent 在推理时知道什么、看到什么的工具与方法。",
+  "updated": "2026-12-26",
+  "intro_en": [
+    "Prompt engineering asks what to say once. Context engineering asks what should enter the model's window at every step — and what must stay out. In 2026 the hottest work is token compression, persistent coding-session memory, codebase graphs and spec-driven workflows.",
+    "This list maps tools and field guides across that lifecycle. Star counts are a 2026-12-26 snapshot. More context is not better context: measure task success, latency and token cost together, and keep a way to trace every injected fact."
+  ],
+  "intro_zh": [
+    "提示工程关心一次该说什么；上下文工程关心每一步该让什么进入模型窗口，以及什么必须挡在外面。2026 年最热的方向是 token 压缩、跨会话编码记忆、代码库知识图谱和规格驱动工作流。",
+    "本清单按这一生命周期组织工具与实战指南。Star 数为 2026-12-26 快照。上下文不是越多越好：同时衡量任务成功率、延迟和 token 成本，并保留追踪每条注入事实的方法。"
+  ],
+  "principles_en": [
+    "Context is a budget. Track tokens by source: system instructions, tool definitions, retrieved files, logs and history.",
+    "Compress the inputs, not the evidence. Keep originals recoverable and verify answers after compression.",
+    "Retrieve late and narrowly. Load a symbol, file range or page on demand instead of stuffing the whole repository.",
+    "Externalize state into files, plans and graphs so a context reset does not erase progress.",
+    "Measure with and without the technique on the same tasks; token savings that reduce correctness are a regression."
+  ],
+  "principles_zh": [
+    "上下文是预算。按来源统计 token：系统指令、工具定义、检索文件、日志与历史。",
+    "压缩输入，不压缩证据。保留可恢复的原文，并在压缩后验证答案。",
+    "晚检索、窄检索。按需加载符号、文件区间或页面，而不是塞入整个仓库。",
+    "把状态外置到文件、计划和图谱，避免一次上下文重置就丢失进度。",
+    "在同一组任务上对比使用前后的效果；省 token 但降低正确率是性能回退。"
+  ],
+  "contributing_en": "One tool, method or guide per PR. State the context problem it solves (compression, persistence, indexing, planning or evaluation), supported coding agents, and one limitation. Pure prompt-dump collections are out of scope.",
+  "contributing_zh": "每个 PR 只加一个工具、方法或指南。说明它解决的上下文问题（压缩、持久化、索引、规划或评估）、支持的编码 Agent 和一条限制。纯提示词堆砌不收录。",
+  "picks": [
+    {"need_en": "Shrink tool outputs, logs and JSON before they hit the model", "need_zh": "把工具输出、日志和 JSON 压缩后再送给模型", "pick": "Headroom"},
+    {"need_en": "Cut token consumption of common developer commands", "need_zh": "降低常见开发命令的 token 消耗", "pick": "RTK"},
+    {"need_en": "Persist coding-agent sessions across resets", "need_zh": "跨上下文重置保存编码 Agent 会话", "pick": "Claude-Mem"},
+    {"need_en": "Turn a codebase into a queryable graph", "need_zh": "把代码库变成可查询图谱", "pick": "Graphify"},
+    {"need_en": "Reasoning-based document retrieval without embeddings", "need_zh": "不用向量嵌入的推理式文档检索", "pick": "PageIndex"},
+    {"need_en": "Spec-driven development before code is written", "need_zh": "写代码前的规格驱动开发", "pick": "OpenSpec"},
+    {"need_en": "A lightweight meta-prompting workflow for long tasks", "need_zh": "长任务的轻量元提示工作流", "pick": "GSD Core"},
+    {"need_en": "A structured book on agent design and engineering", "need_zh": "系统学习 Agent 设计与工程", "pick": "AI Agent Book"}
+  ],
+  "sections": [
+    {"id":"compression","title_en":"Compression and token efficiency","title_zh":"上下文压缩与 token 效率","intro_en":"Reduce what enters the window: prompts, tool outputs, logs, documents and final responses.","intro_zh":"减少进入窗口的内容：提示词、工具输出、日志、文档和最终回复。","items":[
+      {"name":"Headroom","type":"framework","url":"https://github.com/headroomlabs-ai/headroom","stars":82621,"desc_en":"Compresses tool outputs, logs, files and RAG chunks before they reach the LLM; available as library, proxy and MCP server.","desc_zh":"在工具输出、日志、文件和 RAG 片段进入 LLM 前压缩它们，提供库、代理与 MCP 服务器。"},
+      {"name":"RTK","type":"framework","url":"https://github.com/rtk-ai/rtk","stars":91230,"desc_en":"Single-binary CLI proxy that reduces LLM token consumption on common developer commands by filtering noisy output.","desc_zh":"单二进制 CLI 代理，通过过滤嘈杂输出来降低常见开发命令的 LLM token 消耗。"},
+      {"name":"Caveman","type":"framework","url":"https://github.com/JuliusBrussee/caveman","stars":128837,"desc_en":"Skill plus local proxy for shorter agent answers and smaller tool output, with every original still recoverable.","desc_zh":"技能加本地代理：让 Agent 回答更短、工具输出更小，同时保留可恢复的原文。"},
+      {"name":"TokenEconomizer","type":"framework","url":"https://github.com/microsoft/TokenEconomizer","stars":9718,"desc_en":"Experience-driven black-box cost-control method for coding agents under token budgets.","desc_zh":"面向编码 Agent 的经验驱动黑盒成本控制，用于在 token 预算下优化消耗。"},
+      {"name":"LLMLingua","type":"framework","url":"https://github.com/microsoft/LLMLingua","stars":7152,"desc_en":"Research toolkit for compressing prompts and KV cache with coarse-to-fine and iterative token compression.","desc_zh":"压缩提示词与 KV cache 的研究工具包，采用由粗到细和迭代式 token 压缩。"}
+    ]},
+    {"id":"persistent","title_en":"Persistent context and codebase knowledge","title_zh":"持久化上下文与代码库知识","intro_en":"External stores that remember decisions, sessions and code structure beyond one context window.","intro_zh":"在单个上下文窗口之外保存决策、会话与代码结构的外部存储。","items":[
+      {"name":"Claude-Mem","type":"framework","url":"https://github.com/thedotmack/claude-mem","stars":124212,"desc_en":"Captures coding-agent sessions, compresses them with AI and injects relevant context into future sessions across many runtimes.","desc_zh":"捕获编码 Agent 会话，用 AI 压缩并在后续会话注入相关上下文，支持多种运行时。"},
+      {"name":"Graphify","type":"framework","url":"https://github.com/Graphify-Labs/graphify","stars":165136,"desc_en":"Agent skill that turns a codebase with docs, SQL schemas, configs and PDFs into a queryable knowledge graph using deterministic local AST parsing.","desc_zh":"把代码库及其文档、SQL schema、配置与 PDF 转成可查询知识图谱的 Agent 技能，采用本地确定性 AST 解析。"},
+      {"name":"Understand Anything","type":"framework","url":"https://github.com/KnowifyLab/Understand-Anything","stars":97743,"desc_en":"Turns code into interactive, explorable knowledge graphs for search, exploration and questions across coding agents.","desc_zh":"把代码转成可交互探索的知识图谱，供多种编码 Agent 搜索、浏览和提问。"},
+      {"name":"Archify","type":"framework","url":"https://github.com/tt-a1i/archify","stars":114307,"desc_en":"Turns an idea, plan or codebase into interactive diagrams, one-page answers, architecture diagnostics and PR walkthroughs.","desc_zh":"把想法、计划或代码库转成交互图、一页纸答案、架构诊断与 PR 讲解。"},
+      {"name":"EverOS","type":"framework","url":"https://github.com/EverMind-AI/EverOS","stars":14209,"desc_en":"Shared, local-first Markdown memory for coding agents, usable across Claude Code, Codex, OpenClaw and other harnesses.","desc_zh":"本地优先的共享 Markdown 记忆，可跨 Claude Code、Codex、OpenClaw 等 Agent 使用。"},
+      {"name":"Trail-Code","type":"framework","url":"https://github.com/trailhq/Trail-Code","stars":11883,"desc_en":"Shared team memory that gives coding agents a map of the codebase and past decisions so work resumes with context.","desc_zh":"团队共享记忆：为编码 Agent 提供代码地图与历史决策，让工作带上下文继续。"},
+      {"name":"RepoWise","type":"framework","url":"https://github.com/repowise-dev/repowise","stars":8693,"desc_en":"Open index for coding agents exposing callers, tests, history, performance and production errors behind each function.","desc_zh":"面向编码 Agent 的开放代码索引，为每个函数提供调用者、测试、历史、性能与线上错误。"},
+      {"name":"Honcho","type":"framework","url":"https://github.com/plastic-labs/honcho","stars":8610,"desc_en":"Memory library for building stateful agents with persistent representations of users and conversations.","desc_zh":"用于构建有状态 Agent 的记忆库，持久化用户与对话的表示。"}
+    ]},
+    {"id":"retrieval","title_en":"Retrieval and context infrastructure","title_zh":"检索与上下文基础设施","intro_en":"Indexing and orchestration layers that decide which documents, passages or data enter the prompt.","intro_zh":"决定哪些文档、段落或数据进入提示的索引与编排层。","items":[
+      {"name":"PageIndex","type":"framework","url":"https://github.com/VectifyAI/PageIndex","stars":41429,"desc_en":"Vectorless, reasoning-based document index and RAG approach that lets models navigate long documents by structure.","desc_zh":"无向量的推理式文档索引与 RAG 方法，让模型按结构浏览长文档。"},
+      {"name":"CocoIndex","type":"framework","url":"https://github.com/cocoindex-io/cocoindex","stars":12078,"desc_en":"Incremental data transformation engine for keeping long-horizon agent context and retrieval indexes fresh.","desc_zh":"增量数据转换引擎，为长程 Agent 持续更新上下文与检索索引。"},
+      {"name":"Haystack","type":"framework","url":"https://github.com/deepset-ai/haystack","stars":27332,"desc_en":"Open orchestration framework for context-engineered LLM applications with explicit retrieval, routing, memory and generation pipelines.","desc_zh":"上下文工程化 LLM 应用的开放编排框架，显式控制检索、路由、记忆与生成管线。"},
+      {"name":"Semantica","type":"framework","url":"https://github.com/semantica-agi/semantica","stars":15180,"desc_en":"Graph-native semantic layer intended to give enterprise AI agents governed, traceable context.","desc_zh":"图原生的语义层，为企业 AI Agent 提供可治理、可追踪的上下文。"}
+    ]},
+    {"id":"planning","title_en":"Planning, specifications and agentic workflows","title_zh":"规划、规格与 Agent 工作流","intro_en":"Methods that keep long-running agents aligned by writing plans, specs and decisions outside the model.","intro_zh":"通过把计划、规格和决策写到模型之外，让长程 Agent 保持方向的方法。","items":[
+      {"name":"OpenSpec","type":"framework","url":"https://github.com/Fission-AI/OpenSpec","stars":77861,"desc_en":"Spec-driven development workflow for AI coding assistants that agrees on requirements before implementation.","desc_zh":"面向 AI 编码助手的规格驱动开发工作流，在实现前先对齐需求。"},
+      {"name":"Get Shit Done","type":"framework","url":"https://github.com/gsd-build/get-shit-done","stars":63997,"desc_en":"Meta-prompting, context-engineering and spec-driven development system for Claude Code; the original repository is archived.","desc_zh":"面向 Claude Code 的元提示、上下文工程与规格驱动开发系统；原仓库已归档。"},
+      {"name":"GSD Core","type":"framework","url":"https://github.com/open-gsd/gsd-core","stars":12625,"desc_en":"Active spec-driven workflow fork that takes coding agents from plan to verified delivery across runtimes.","desc_zh":"活跃维护的规格驱动工作流，带编码 Agent 从计划走到已验证交付，支持多种运行时。"},
+      {"name":"BMAD-METHOD","type":"framework","url":"https://github.com/bmad-code-org/BMAD-METHOD","stars":57406,"desc_en":"Agile AI-driven development method using structured agent personas and planning phases.","desc_zh":"敏捷 AI 驱动开发方法，用结构化 Agent 角色与规划阶段组织工作。"},
+      {"name":"Elephant Goldfish Model","type":"framework","url":"https://github.com/google/elephant-goldfish-model","stars":28342,"desc_en":"Open-source plugin and harness for designing and reviewing software with agents, emphasizing context discipline.","desc_zh":"用于设计和评审软件的开源插件与工作流，强调上下文纪律。"},
+      {"name":"Claude Code Best Practice","type":"repository","url":"https://github.com/shanraisshan/claude-code-best-practice","stars":76059,"desc_en":"Field guide of workflows and practices for moving from vibe coding to agentic engineering with Claude Code.","desc_zh":"从氛围编程走向 Agent 工程的 Claude Code 工作流与实践合集。"}
+    ]},
+    {"id":"learning","title_en":"Books and reference guides","title_zh":"书籍与系统指南","intro_en":"Long-form material for understanding the principles behind context, prompts and agents.","intro_zh":"系统理解上下文、提示与 Agent 背后原理的长篇材料。","items":[
+      {"name":"AI Agent Book","type":"repository","url":"https://github.com/bojieli/ai-agent-book","stars":62275,"desc_en":"Open Chinese book and code repository on AI agent design principles and engineering practice.","desc_zh":"开源中文书籍与代码仓库，系统讲解 AI Agent 设计原理与工程实践。"},
+      {"name":"Prompt Engineering Guide","type":"repository","url":"https://github.com/dair-ai/Prompt-Engineering-Guide","stars":81022,"desc_en":"Long-running open guide with papers, lessons and notebooks on prompting, context engineering, RAG and agents.","desc_zh":"长期维护的开放指南，汇集提示工程、上下文工程、RAG 与 Agent 的论文、课程与笔记。"}
+    ]}
+  ]
+}
