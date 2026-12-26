@@ -30,7 +30,7 @@ SERIES = [
      "focus_en": "MCP, A2A, ACP, AG-UI, AP2 specifications, SDKs and frameworks", "focus_zh": "MCP、A2A、ACP、AG-UI、AP2 规范、SDK 与框架"},
     {"name_en": "Time Series Foundation Models", "name_zh": "时间序列基础模型", "url": "https://github.com/Serennity007/awesome-time-series-foundation-models",
      "focus_en": "Pretrained forecasters, probabilistic baselines, libraries and benchmarks", "focus_zh": "预训练预测模型、概率基线、工具库与基准"},
-    {"name_en": "Agent Skills", "name_zh": "Agent Skills", "url": "https://github.com/Serennity007/awesome-agent-skills",
+    {"name_en": "Agent Skills", "name_zh": "Agent Skills", "url": "https://github.com/Serennity007/awesome-agent-skill-packs",
      "focus_en": "SKILL.md packs for engineering, design, research, security and knowledge work", "focus_zh": "工程、设计、科研、安全与知识工作的 SKILL.md 技能包"},
     {"name_en": "Agent Harnesses", "name_zh": "Agent Harness", "url": "https://github.com/Serennity007/awesome-agent-harnesses",
      "focus_en": "Coding-agent runtimes, fleets, remote control, guardrails and DeepSeek Harness ecosystem", "focus_zh": "编码 Agent 运行时、集群、远程控制、护栏与 DeepSeek Harness 生态"},
