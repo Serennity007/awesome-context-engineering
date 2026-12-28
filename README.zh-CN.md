@@ -10,7 +10,7 @@
 
 本清单按这一生命周期组织工具与实战指南。Star 数为 2026-12-26 快照。上下文不是越多越好：同时衡量任务成功率、延迟和 token 成本，并保留追踪每条注入事实的方法。
 
-**快照日期 2026-12-26** · **25 个条目** · **5 个分节** · **25 个 GitHub 仓库**
+**快照日期 2026-12-26** · **26 个条目** · **5 个分节** · **26 个 GitHub 仓库**
 
 ## 按约束选型
 
@@ -80,6 +80,7 @@
 | [Trail-Code](https://github.com/trailhq/Trail-Code) | 团队共享记忆：为编码 Agent 提供代码地图与历史决策，让工作带上下文继续。 | 11.9k |
 | [RepoWise](https://github.com/repowise-dev/repowise) | 面向编码 Agent 的开放代码索引，为每个函数提供调用者、测试、历史、性能与线上错误。 | 8.7k |
 | [Honcho](https://github.com/plastic-labs/honcho) | 用于构建有状态 Agent 的记忆库，持久化用户与对话的表示。 | 8.6k |
+| [ClickHouse Loom](https://github.com/ClickHouse/loom) | 自托管服务器，把编码 Agent 的记忆、代码索引和文档关联到同一批符号；后续提交改动其提到的代码时，会标记该条经验。 | 406 |
 
 ## 检索与上下文基础设施
 
