@@ -10,7 +10,7 @@ Prompt engineering asks what to say once. Context engineering asks what should e
 
 This list maps tools and field guides across that lifecycle. Star counts are a 2026-12-26 snapshot. More context is not better context: measure task success, latency and token cost together, and keep a way to trace every injected fact.
 
-**Snapshot 2026-12-26** · **25 entries** · **5 sections** · **25 GitHub repositories**
+**Snapshot 2026-12-26** · **26 entries** · **5 sections** · **26 GitHub repositories**
 
 ## Pick by constraint
 
@@ -80,6 +80,7 @@ External stores that remember decisions, sessions and code structure beyond one 
 | [Trail-Code](https://github.com/trailhq/Trail-Code) | Shared team memory that gives coding agents a map of the codebase and past decisions so work resumes with context. | 11.9k |
 | [RepoWise](https://github.com/repowise-dev/repowise) | Open index for coding agents exposing callers, tests, history, performance and production errors behind each function. | 8.7k |
 | [Honcho](https://github.com/plastic-labs/honcho) | Memory library for building stateful agents with persistent representations of users and conversations. | 8.6k |
+| [ClickHouse Loom](https://github.com/ClickHouse/loom) | Self-hosted server that keeps coding-agent memory, a code index and docs linked to the same symbols, and flags a lesson when a later commit changes the code it names. | 406 |
 
 ## Retrieval and context infrastructure
 
